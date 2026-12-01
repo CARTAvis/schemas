@@ -1911,8 +1911,19 @@
             "required": ["rowRanges"],
             "properties": {
                 "rowRanges": {
-                    "description": "The selected rows, in the order that the catalog returned them before any sorting by the table",
+                    "description": "The selected rows, by their index in the catalog data. A restore applies the saved table settings first, so that the same rows get the same indices",
                     "$ref": "#/definitions/row-ranges"
+                },
+                "columns": {
+                    "description": "The columns that contentHash is taken over",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "contentHash": {
+                    "description": "A fingerprint of the rows up to the last selected row, in the columns of columns. A restore that finds other rows there does not select any",
+                    "type": "string"
                 },
                 "isShowingSelectedData": {
                     "type": "boolean"
