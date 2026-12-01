@@ -297,7 +297,7 @@
                 "result": {
                     "description": "Spectral line query widgets: the result table. A restore runs the query again",
                     "type": "object",
-                    "required": ["frequencyRange", "rowCount", "columns", "filtered", "selectedRows"],
+                    "required": ["frequencyRange", "rowCount", "columns", "filtered", "selectedRowRanges"],
                     "additionalProperties": false,
                     "properties": {
                         "frequencyRange": {"description": "The frequency range of the query, in MHz", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
@@ -315,7 +315,7 @@
                         },
                         "filtered": {"description": "Whether the filters were applied", "type": "boolean"},
                         "sort": {"type": "object", "required": ["columnName", "sortingType"], "additionalProperties": false, "properties": {"columnName": {"type": "string"}, "sortingType": {"type": "integer"}}},
-                        "selectedRows": {"description": "The selected lines, by their row in the result of the query", "type": "array", "items": {"type": "integer", "minimum": 0}}
+                        "selectedRowRanges": {"description": "The selected lines, by their row in the result of the query", "$ref": "#/definitions/row-ranges"}
                     }
                 },
                 "width": {"description": "PV generator widgets: how many pixels wide the cut is averaged over", "type": "integer", "minimum": 1},
@@ -1893,25 +1893,26 @@
                 }
             ]
         },
-        "catalog-selection": {
-            "type": "object",
-            "required": ["columns", "rowHashes"],
-            "properties": {
-                "columns": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "rowHashes": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "searchRows": {
+        "row-ranges": {
+            "description": "Rows as runs of consecutive rows. Each run is the first and the last row, both included. For example, [[0, 2], [5, 5]] is the rows 0, 1, 2 and 5",
+            "type": "array",
+            "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
                     "type": "integer",
                     "minimum": 0
+                }
+            }
+        },
+        "catalog-selection": {
+            "type": "object",
+            "required": ["rowRanges"],
+            "properties": {
+                "rowRanges": {
+                    "description": "The selected rows, in the order that the catalog returned them before any sorting by the table",
+                    "$ref": "#/definitions/row-ranges"
                 },
                 "isShowingSelectedData": {
                     "type": "boolean"
