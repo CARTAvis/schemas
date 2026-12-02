@@ -460,11 +460,17 @@
                     "description": "Default database to connect to",
                     "type": "string",
                     "default": "CARTA"
+                },
+                "enabled": {
+                    "description": "Store the preferences, layouts, snippets and workspaces of users in the database. When false, the frontend keeps them in the browser. The database is still used for OpenID Connect token refresh.",
+                    "type": "boolean",
+                    "default": true
                 }
             },
             "default": {
                 "uri": "mongodb://localhost:27017",
-                "databaseName": "CARTA"
+                "databaseName": "CARTA",
+                "enabled": true
             }
         },
         "serverPort": {
