@@ -2623,6 +2623,20 @@
                         },
                         "system": {
                             "enum": ["AUTO", "ECLIPTIC", "FK4", "FK5", "GALACTIC", "ICRS", "CARTESIAN"]
+                        },
+                        "defaultSystem": {
+                            "description": "The coordinate system that AUTO shows. It comes from the header of an image. It is left out when no image has world coordinates",
+                            "enum": ["ECLIPTIC", "FK4", "FK5", "GALACTIC", "ICRS"]
+                        },
+                        "defaultEquinox": {
+                            "description": "The equinox of the default system, for example J2000.0 or 1950.0",
+                            "type": "string",
+                            "pattern": "^[BJ]?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "defaultEpoch": {
+                            "description": "The epoch of the default system, in the same form as the equinox",
+                            "type": "string",
+                            "pattern": "^[BJ]?[0-9]+(\\.[0-9]+)?$"
                         }
                     }
                 },
