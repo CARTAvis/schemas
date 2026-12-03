@@ -2629,14 +2629,14 @@
                             "enum": ["ECLIPTIC", "FK4", "FK5", "GALACTIC", "ICRS"]
                         },
                         "defaultEquinox": {
-                            "description": "The equinox of the default system, for example J2000.0 or 1950.0",
+                            "description": "The equinox of the default system, as a year of four digits, for example J2000.0 or 1950.0",
                             "type": "string",
-                            "pattern": "^[BJ]?[0-9]+(\\.[0-9]+)?$"
+                            "pattern": "^[BJ]?[0-9]{4}(\\.[0-9]+)?$"
                         },
                         "defaultEpoch": {
                             "description": "The epoch of the default system, in the same form as the equinox",
                             "type": "string",
-                            "pattern": "^[BJ]?[0-9]+(\\.[0-9]+)?$"
+                            "pattern": "^[BJ]?[0-9]{4}(\\.[0-9]+)?$"
                         }
                     }
                 },
