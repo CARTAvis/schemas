@@ -460,11 +460,45 @@
                     "description": "Default database to connect to",
                     "type": "string",
                     "default": "CARTA"
+                },
+                "enabled": {
+                    "description": "Store the preferences, layouts, snippets and workspaces of users in the database. When false, the frontend keeps them in the browser. The database is still used for OpenID Connect token refresh.",
+                    "type": "boolean",
+                    "default": true
+                },
+                "maxItemSize": {
+                    "description": "The largest request that saves a workspace, layout, snippet or preferences, in bytes. A larger request is refused. It cannot be above 16 MiB, the size limit of a MongoDB document. A request below this limit is still refused if it makes a document above 16 MiB.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16777216,
+                    "default": 10485760
+                },
+                "maxWorkspacesPerUser": {
+                    "description": "The number of workspaces that each user can store. If this is omitted, there is no limit.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "maxLayoutsPerUser": {
+                    "description": "The number of layouts that each user can store. If this is omitted, there is no limit.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "maxSnippetsPerUser": {
+                    "description": "The number of snippets that each user can store. If this is omitted, there is no limit.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "maxDatabaseSizePerUser": {
+                    "description": "The total size of the workspaces, layouts and snippets that each user can store, in bytes. Preferences are not counted. If this is omitted, there is no limit. It needs MongoDB 4.4 or newer.",
+                    "type": "integer",
+                    "minimum": 0
                 }
             },
             "default": {
                 "uri": "mongodb://localhost:27017",
-                "databaseName": "CARTA"
+                "databaseName": "CARTA",
+                "enabled": true,
+                "maxItemSize": 10485760
             }
         },
         "serverPort": {
