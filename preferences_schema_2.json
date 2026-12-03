@@ -85,6 +85,12 @@
         "useSmoothedBiasContrast": {
             "type": "boolean"
         },
+        "exportBackgroundColor": {
+            "enum": ["auto", "black", "white", "transparent"]
+        },
+        "vectorGraphicFormat": {
+            "enum": ["svg", "pdf"]
+        },
         "renderConfigBias": {
             "type": "number",
             "minimum": -1,
