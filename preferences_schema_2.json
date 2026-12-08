@@ -392,6 +392,15 @@
             "minimum": 0.1,
             "description": "PV preview cube size limit, in GB."
         },
+        "statistics": {
+            "description": "Extra statistics shown in the Statistics widget and offered in the Spectral Profiler, as CARTA.StatsType values: Median (19), MedAbsDevMed (20), Quartile (21), Q1 (22) and Q3 (23). The standard statistics are always shown.",
+            "type": "array",
+            "items": {
+                "type": "integer",
+                "enum": [19, 20, 21, 22, 23]
+            },
+            "uniqueItems": true
+        },
         "logEventList": {
             "type": "array",
             "items": {
