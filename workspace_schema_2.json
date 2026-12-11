@@ -18,7 +18,7 @@
                 "imageId": {
                     "description": "Workspace ID of the image the widget shows, when it is not the active one",
                     "type": "integer",
-                    "minimum": 1
+                    "minimum": 0
                 },
                 "regions": {
                     "description": "The region the widget shows of an image, by the ID the region was saved with. An entry with no image is for the active image",
@@ -30,7 +30,7 @@
                         "properties": {
                             "imageId": {
                                 "type": "integer",
-                                "minimum": 1
+                                "minimum": 0
                             },
                             "regionId": {
                                 "type": "integer"
@@ -53,7 +53,7 @@
                 "imageIds": {
                     "description": "Spectral profiler widgets: the images whose profiles are shown together, by workspace image ID",
                     "type": "array",
-                    "items": {"type": "integer", "minimum": 1}
+                    "items": {"type": "integer", "minimum": 0}
                 },
                 "regionIds": {
                     "description": "Spectral profiler widgets: the regions whose profiles are shown, by the IDs they were saved with",
@@ -325,7 +325,7 @@
                 "zRebin": {"type": "integer", "minimum": 1},
                 "channelRange": {"description": "PV generator widgets: the spectral range, in channelUnit", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
                 "channelUnit": {"type": "string"},
-                "channelRangeImageId": {"description": "PV generator widgets: the workspace ID of the image that the spectral range was chosen on, when it is not the image of the widget", "type": "integer", "minimum": 1},
+                "channelRangeImageId": {"description": "PV generator widgets: the workspace ID of the image that the spectral range was chosen on, when it is not the image of the widget", "type": "integer", "minimum": 0},
                 "biasContrastOpen": {"description": "Render config widgets: whether the Bias / Contrast section is open", "type": "boolean"},
                 "previewRegionId": {"description": "PV generator widgets: the region that the preview shows, by the ID it was saved with; -1 is the whole image", "type": "integer"},
                 "preview": {
@@ -377,7 +377,7 @@
                             "required": ["imageId", "regionId", "width", "reverse", "previewRegionId", "xyRebin", "zRebin"],
                             "additionalProperties": false,
                             "properties": {
-                                "imageId": {"description": "Workspace ID of the cube", "type": "integer", "minimum": 1},
+                                "imageId": {"description": "Workspace ID of the cube", "type": "integer", "minimum": 0},
                                 "regionId": {"description": "The line region of the cut, by the ID that the workspace saved it with", "type": "integer"},
                                 "width": {"description": "The width of the cut, in pixels", "type": "integer", "minimum": 1},
                                 "channels": {"description": "The first and the last channel. Left out for the whole spectral axis", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
@@ -3479,7 +3479,7 @@
                 "mirrored": {"description": "Whether the cursor was shown on every panel of a multi-panel view. Left out when it was not", "type": "boolean"}
             }
         },
-        "beamSettingsImageId": {"description": "The image whose beam the Beam tab of the image view settings showed, when it was not the image in front", "type": "integer", "minimum": 1},
+        "beamSettingsImageId": {"description": "The image whose beam the Beam tab of the image view settings showed, when it was not the image in front", "type": "integer", "minimum": 0},
         "momentAutoMatching": {"description": "Whether new moment images of the spatial reference were matched to it. Left out when they were", "type": "boolean"},
         "toolbar": {
             "description": "The image toolbar: whether it was expanded, the layer that the mouse worked on, and the region that a new region of the image in front got",
