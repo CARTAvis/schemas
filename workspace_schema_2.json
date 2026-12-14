@@ -1768,6 +1768,11 @@
                     "type": "string",
                     "enum": ["Custom", "Angular size"]
                 },
+                "sourceRadiusType": {
+                    "description": "Whether the angular size of a source is read as its diameter or its radius",
+                    "type": "string",
+                    "enum": ["diameter", "radius"]
+                },
                 "canvasSizeUnit": {
                     "type": "string"
                 },
