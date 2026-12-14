@@ -9,7 +9,6 @@
             "description": "What one profile, analysis or statistics widget shows: which image and region, and what it shows of them",
             "type": "object",
             "required": ["type"],
-            "additionalProperties": false,
             "properties": {
                 "type": {
                     "description": "The kind of widget",
@@ -26,7 +25,6 @@
                     "items": {
                         "type": "object",
                         "required": ["regionId"],
-                        "additionalProperties": false,
                         "properties": {
                             "imageId": {
                                 "type": "integer",
@@ -76,7 +74,6 @@
                     "items": {
                         "type": "object",
                         "required": ["key", "color"],
-                        "additionalProperties": false,
                         "properties": {
                             "key": {"type": ["integer", "string"]},
                             "color": {"type": "string"}
@@ -101,7 +98,6 @@
                     "description": "Spectral profiler widgets: the fitting function, the continuum, the initial guesses and the fit result",
                     "type": "object",
                     "required": ["function", "continuum", "yIntercept", "slope", "yInterceptLocked", "slopeLocked", "components", "autoDetectWithContinuum", "autoDetectWithFitting", "residualVisible", "xUnit", "yUnit"],
-                    "additionalProperties": false,
                     "properties": {
                         "function": {
                             "description": "The fitting function: 0 is Gaussian and 1 is Lorentzian",
@@ -122,7 +118,6 @@
                             "items": {
                                 "type": "object",
                                 "required": ["center", "amp", "fwhm", "centerLocked", "ampLocked", "fwhmLocked"],
-                                "additionalProperties": false,
                                 "properties": {
                                     "center": {"type": "number"},
                                     "amp": {"type": "number"},
@@ -148,7 +143,6 @@
                             "description": "The fit result, in the same units as the guesses. Left out when the profile has no fit result. A value that is not finite is null. The residual is not saved",
                             "type": "object",
                             "required": ["yIntercept", "yInterceptError", "slope", "slopeError", "components", "log"],
-                            "additionalProperties": false,
                             "properties": {
                                 "yIntercept": {"type": ["number", "null"]},
                                 "yInterceptError": {"type": ["number", "null"]},
@@ -160,7 +154,6 @@
                                     "items": {
                                         "type": "object",
                                         "required": ["center", "centerError", "amp", "ampError", "fwhm", "fwhmError", "integral", "integralError"],
-                                        "additionalProperties": false,
                                         "properties": {
                                             "center": {"type": ["number", "null"]},
                                             "centerError": {"type": ["number", "null"]},
@@ -187,7 +180,6 @@
                     "description": "Spectral profiler widgets: the moment generator settings",
                     "type": "object",
                     "required": ["moments", "regionId", "mask"],
-                    "additionalProperties": false,
                     "properties": {
                         "moments": {
                             "description": "The selected moments, as CARTA.Moment values",
@@ -244,7 +236,6 @@
                     "description": "Histogram widgets: the pixel values the histogram is computed between, when they are not the image's own",
                     "type": "object",
                     "required": ["min", "max"],
-                    "additionalProperties": false,
                     "properties": {
                         "min": {"type": "number"},
                         "max": {"type": "number"}
@@ -253,7 +244,6 @@
                 "ranges": {
                     "description": "Stokes analysis widgets: the bounds its plots were zoomed to",
                     "type": "object",
-                    "additionalProperties": false,
                     "properties": {
                         "sharedMinX": {"type": "number"},
                         "sharedMaxX": {"type": "number"},
@@ -298,7 +288,6 @@
                     "description": "Spectral line query widgets: the result table. A restore runs the query again",
                     "type": "object",
                     "required": ["frequencyRange", "rowCount", "columns", "filtered", "selectedRowRanges"],
-                    "additionalProperties": false,
                     "properties": {
                         "frequencyRange": {"description": "The frequency range of the query, in MHz", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
                         "intensityLimit": {"description": "The lowest intensity of the query. Left out when the query had no intensity limit", "type": "number"},
@@ -309,12 +298,11 @@
                             "additionalProperties": {
                                 "type": "object",
                                 "required": ["display", "filter", "width"],
-                                "additionalProperties": false,
                                 "properties": {"display": {"type": "boolean"}, "filter": {"type": "string"}, "width": {"type": "number", "exclusiveMinimum": 0}}
                             }
                         },
                         "filtered": {"description": "Whether the filters were applied", "type": "boolean"},
-                        "sort": {"type": "object", "required": ["columnName", "sortingType"], "additionalProperties": false, "properties": {"columnName": {"type": "string"}, "sortingType": {"type": "integer"}}},
+                        "sort": {"type": "object", "required": ["columnName", "sortingType"], "properties": {"columnName": {"type": "string"}, "sortingType": {"type": "integer"}}},
                         "selectedRowRanges": {"description": "The selected lines, by their row in the result of the query", "$ref": "#/definitions/row-ranges"}
                     }
                 },
@@ -331,7 +319,6 @@
                 "preview": {
                     "description": "PV generator widgets: the PV preview, which a restore asks the backend for again",
                     "type": "object",
-                    "additionalProperties": false,
                     "properties": {
                         "renderConfig": {"$ref": "#/definitions/render-config"},
                         "cubeSize": {"description": "The estimated size of the cube that the preview reads, in GB", "type": "number", "minimum": 0},
@@ -340,7 +327,6 @@
                             "description": "The zoom and the center of the preview, and the size of the area that it was drawn in. A restore scales the zoom by how that size changed, as for an image",
                             "type": "object",
                             "required": ["center", "zoomLevel", "viewSize"],
-                            "additionalProperties": false,
                             "properties": {
                                 "center": {"$ref": "#/definitions/file/properties/center"},
                                 "zoomLevel": {"$ref": "#/definitions/file/properties/zoomLevel"},
@@ -350,7 +336,6 @@
                                     "description": "The size of the area of the PV Preview Viewer that the preview was drawn in, in CSS pixels, and the device pixel ratio",
                                     "type": "object",
                                     "required": ["width", "height", "devicePixelRatio"],
-                                    "additionalProperties": false,
                                     "properties": {
                                         "width": {"type": "number", "exclusiveMinimum": 0},
                                         "height": {"type": "number", "exclusiveMinimum": 0},
@@ -375,7 +360,6 @@
                             "description": "The request that made the preview. A restore asks for the preview with it, though the widget can show other settings",
                             "type": "object",
                             "required": ["imageId", "regionId", "width", "reverse", "previewRegionId", "xyRebin", "zRebin"],
-                            "additionalProperties": false,
                             "properties": {
                                 "imageId": {"description": "Workspace ID of the cube", "type": "integer", "minimum": 0},
                                 "regionId": {"description": "The line region of the cut, by the ID that the workspace saved it with", "type": "integer"},
@@ -395,7 +379,6 @@
             "description": "What one catalog table or plot widget shows. A table widget records its catalog and settings sections; a plot widget records its catalog and what it is drawn from",
             "type": "object",
             "required": ["type"],
-            "additionalProperties": false,
             "properties": {
                 "type": {
                     "description": "The kind of widget, which a restore needs to recreate one the layout does not have",
@@ -443,7 +426,6 @@
                     "type": "object",
                     "additionalProperties": {
                         "type": "object",
-                        "additionalProperties": false,
                         "properties": {
                             "xColumnName": {"$ref": "#/definitions/catalog-widget-config/properties/xColumnName"},
                             "yColumnName": {"$ref": "#/definitions/catalog-widget-config/properties/yColumnName"},
@@ -1213,7 +1195,6 @@
             "description": "The shape that a region had when an image was made over it, in the pixels of the image that the region belonged to then: the image that the source image was matched to, when it was matched. A restore makes the image over this shape when the region was changed or deleted after the image was made",
             "type": "object",
             "required": ["regionType", "controlPoints", "rotation"],
-            "additionalProperties": false,
             "properties": {
                 "regionType": {
                     "description": "The kind of region, as a CARTA.RegionType value",
@@ -3203,7 +3184,6 @@
             "description": "A GoldenLayout container",
             "type": "object",
             "required": ["type", "content"],
-            "additionalProperties": false,
             "properties": {
                 "type": {
                     "enum": ["row", "column", "stack"]
@@ -3663,7 +3643,6 @@
         "imageView": {
             "description": "The size of the image view when the workspace was saved, in CSS pixels. A restore scales the zoom of each image by how width and height changed, so that the same area of each image shows. The Open Workspace dialog shows the saved browser window, so that a user can change the window to match. A script can give the browser or the image view the same size before it opens the workspace, and can match the device pixel ratio to get images of the same resolution",
             "type": "object",
-            "additionalProperties": false,
             "required": ["width", "height", "devicePixelRatio"],
             "properties": {
                 "width": {
@@ -3694,7 +3673,6 @@
                 "viewport": {
                     "description": "The size of the browser viewport",
                     "type": "object",
-                    "additionalProperties": false,
                     "required": ["width", "height"],
                     "properties": {
                         "width": {
