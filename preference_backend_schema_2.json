@@ -92,6 +92,12 @@
             "type": "number",
             "default": 1
         },
+        "fits_io": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "default": 0
+        },
         "top_level_folder": {
             "type": "string",
             "minLength": 1,
