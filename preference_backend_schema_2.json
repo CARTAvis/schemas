@@ -55,12 +55,16 @@
         "port": {
             "anyOf": [
                 {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 65535
                 },
                 {
                     "type": "array",
                     "items": {
-                        "type": "integer"
+                        "type": "integer",
+                        "minimum": -1,
+                        "maximum": 65535
                     }
                 }
             ],
@@ -68,7 +72,25 @@
         },
         "omp_threads": {
             "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
             "default": -1
+        },
+        "zarr_io": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "default": 0
+        },
+        "zarr_decode": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "default": 0
+        },
+        "zarr_cache": {
+            "type": "number",
+            "default": 1
         },
         "top_level_folder": {
             "type": "string",
@@ -82,14 +104,20 @@
         },
         "exit_timeout": {
             "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
             "default": -1
         },
         "initial_timeout": {
             "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
             "default": -1
         },
         "idle_timeout": {
             "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
             "default": -1
         },
         "read_only_mode": {
@@ -103,6 +131,8 @@
         },
         "event_thread_count": {
             "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
             "default": -1
         },
         "enable_scripting": {
