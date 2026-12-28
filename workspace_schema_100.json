@@ -3334,7 +3334,7 @@
         "workspaceVersion": {
             "description": "The version of the workspace",
             "type": "integer",
-            "minimum": 0
+            "minimum": 100
         },
         "frontendVersion": {
             "description": "The version of the frontend targeted by this workspace",
