@@ -201,6 +201,9 @@
                         "linePlotPointSize": {
                             "$ref": "#/definitions/point-size"
                         },
+                        "logScaleX": {
+                            "type": "boolean"
+                        },
                         "logScaleY": {
                             "type": "boolean"
                         },
@@ -258,6 +261,9 @@
                         "linePlotPointSize": {
                             "$ref": "#/definitions/point-size"
                         },
+                        "logScaleX": {
+                            "type": "boolean"
+                        },
                         "logScaleY": {
                             "type": "boolean"
                         },
@@ -300,6 +306,9 @@
                 "widgetSettings": {
                     "type": "object",
                     "properties": {
+                        "colorbarVisible": {
+                            "type": "boolean"
+                        },
                         "primaryLineColor": {
                             "type": "string"
                         },

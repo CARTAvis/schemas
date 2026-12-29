@@ -552,6 +552,12 @@
                         "minimum": -1
                     }
                 },
+                "numColors": {
+                    "description": "The number of steps of the colormap. It is left out for a smooth one.",
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 64
+                },
                 "clipRule": {
                     "description": "The rule that chooses the scaling and the clip range. It is left out for a percentile and for a custom range.",
                     "type": "string",
@@ -2473,6 +2479,9 @@
                         "linePlotPointSize": {
                             "$ref": "#/definitions/layout-point-size"
                         },
+                        "logScaleX": {
+                            "type": "boolean"
+                        },
                         "logScaleY": {
                             "type": "boolean"
                         },
@@ -2547,6 +2556,9 @@
                         "linePlotPointSize": {
                             "$ref": "#/definitions/layout-point-size"
                         },
+                        "logScaleX": {
+                            "type": "boolean"
+                        },
                         "logScaleY": {
                             "type": "boolean"
                         },
@@ -2592,6 +2604,9 @@
                 "widgetSettings": {
                     "type": "object",
                     "properties": {
+                        "colorbarVisible": {
+                            "type": "boolean"
+                        },
                         "settingsTabId": {
                             "description": "The settings section the widget was left on",
                             "type": "integer",
