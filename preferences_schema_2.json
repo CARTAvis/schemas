@@ -18,6 +18,10 @@
         "autoLaunch": {
             "type": "boolean"
         },
+        "lastSession": {
+            "type": "string",
+            "enum": ["ask", "always", "never"]
+        },
         "fileSortingString": {
             "type": "string",
             "pattern": "^([+\\-])(date|filename|type|size)$"
