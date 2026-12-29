@@ -22,6 +22,21 @@
             "type": "string",
             "enum": ["ask", "always", "never"]
         },
+        "numberDigits": {
+            "description": "The significant digits of shown values. 0 is automatic",
+            "type": "integer",
+            "anyOf": [{"const": 0}, {"minimum": 2, "maximum": 12}]
+        },
+        "numberNotation": {
+            "type": "string",
+            "enum": ["automatic", "decimal", "scientific"]
+        },
+        "extraCoordinateDigits": {
+            "description": "How many digits more than the automatic ones shown coordinates have",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+        },
         "fileSortingString": {
             "type": "string",
             "pattern": "^([+\\-])(date|filename|type|size)$"
