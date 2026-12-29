@@ -1548,6 +1548,10 @@
                 "request": {
                     "$ref": "#/definitions/generation-request"
                 },
+                "masks": {
+                    "description": "The masks that the image of the request had when the request was made. Left out when they are the masks that the image has now",
+                    "$ref": "#/definitions/file/properties/masks"
+                },
                 "images": {
                     "type": "array",
                     "items": {
