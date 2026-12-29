@@ -80,7 +80,7 @@
                                 "description": "How far from the center the pixels are fitted, in FWHM of the beam",
                                 "type": "number",
                                 "minimum": 0.5,
-                                "maximum": 5
+                                "maximum": 2
                             },
                             "backgroundFitted": {
                                 "type": "boolean"
