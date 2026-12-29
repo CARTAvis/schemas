@@ -58,6 +58,10 @@
             "minimum": 0,
             "maximum": 100
         },
+        "clipRule": {
+            "type": "string",
+            "enum": ["percentile", "auto", "zscale"]
+        },
         "scalingAlphaLog": {
             "type": "number",
             "exclusiveMinimum": 0

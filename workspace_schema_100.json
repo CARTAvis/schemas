@@ -552,6 +552,11 @@
                         "minimum": -1
                     }
                 },
+                "clipRule": {
+                    "description": "The rule that chooses the scaling and the clip range. It is left out for a percentile and for a custom range.",
+                    "type": "string",
+                    "enum": ["auto", "zscale"]
+                },
                 "visible": {
                     "type": "boolean"
                 }
