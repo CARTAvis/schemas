@@ -208,6 +208,26 @@
             "minimum": 0.5,
             "maximum": 10
         },
+        "scaleBarVisible": {
+            "type": "boolean"
+        },
+        "scaleBarColor": {
+            "type": "string"
+        },
+        "scaleBarWidth": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 10
+        },
+        "scaleBarFontSize": {
+            "type": "number",
+            "minimum": 6,
+            "maximum": 40
+        },
+        "scaleBarCorner": {
+            "type": "string",
+            "enum": ["bottom-right", "bottom-left", "top-right", "top-left"]
+        },
         "regionColor": {
             "type": "string",
             "description": "TODO: validate color string"
