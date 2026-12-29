@@ -292,6 +292,43 @@
                 }
             }
         },
+        "light-curve": {
+            "type": "object",
+            "description": "Light curve widgets",
+            "required": ["type", "id"],
+            "properties": {
+                "type": {
+                    "const": "component"
+                },
+                "id": {
+                    "const": "light-curve"
+                },
+                "widgetSettings": {
+                    "type": "object",
+                    "properties": {
+                        "timeFormat": {
+                            "description": "How the times are written: as dates, MJD or JD in UTC, since the first time, or by their places in the series from 0",
+                            "enum": ["date", "mjd", "jd", "relative", "index"]
+                        },
+                        "plotType": {
+                            "$ref": "#/definitions/plot-type"
+                        },
+                        "linePlotPointSize": {
+                            "$ref": "#/definitions/point-size"
+                        },
+                        "lineWidth": {
+                            "$ref": "#/definitions/line-width"
+                        }
+                    }
+                },
+                "width": {
+                    "$ref": "#/definitions/percentage-value"
+                },
+                "height": {
+                    "$ref": "#/definitions/percentage-value"
+                }
+            }
+        },
         "stokes": {
             "type": "object",
             "description": "Stokes analysis widgets",
@@ -366,6 +403,9 @@
                 },
                 {
                     "$ref": "#/definitions/stokes"
+                },
+                {
+                    "$ref": "#/definitions/light-curve"
                 }
             ]
         },
