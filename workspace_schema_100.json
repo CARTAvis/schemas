@@ -3508,6 +3508,32 @@
                 "numericInputType": {"description": "The setting that the animator shows beside the playback buttons: Frame rate or Step", "type": "string"}
             }
         },
+        "channelMap": {
+            "description": "The channel map of the image in front. Left out while it is off and has its default settings",
+            "type": "object",
+            "properties": {
+                "enabled": {"description": "Whether the image view shows the channel map", "type": "boolean"},
+                "columns": {"type": "integer", "minimum": 1, "maximum": 10},
+                "rows": {"type": "integer", "minimum": 1, "maximum": 10},
+                "startChannel": {"description": "The channel of the first panel", "type": "integer", "minimum": 0},
+                "channelStep": {"description": "The number of channels from one panel to the next", "type": "integer", "minimum": 1},
+                "labels": {
+                    "description": "The labels of the panels",
+                    "type": "object",
+                    "properties": {
+                        "channel": {"type": "boolean"},
+                        "frequency": {"type": "boolean"},
+                        "velocity": {"type": "boolean"},
+                        "frequencyUnit": {"description": "Whether the frequency is shown with its unit", "type": "boolean"},
+                        "velocityUnit": {"description": "Whether the velocity is shown with its unit", "type": "boolean"},
+                        "font": {"description": "The index of the font, as in the WCS overlay", "type": "integer", "minimum": 0},
+                        "fontSize": {"type": "number", "exclusiveMinimum": 0},
+                        "customColor": {"type": "boolean"},
+                        "color": {"type": "string"}
+                    }
+                }
+            }
+        },
         "log": {
             "description": "What the Log widget shows: the lowest level of the entries that it shows, and the tags that it hides",
             "type": "object",
