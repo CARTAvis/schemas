@@ -1031,6 +1031,20 @@
                         "channelMapMode": {"$ref": "#/definitions/channel-map-overlay-mode"}
                     }
                 },
+                "masks": {
+                    "description": "The masks by value of an image, at most one for each Stokes. Hidden pixels count as NaN in all calculations",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["stokes", "hides"],
+                        "properties": {
+                            "stokes": {"$ref": "#/definitions/file/properties/stokes"},
+                            "min": {"description": "Left out for no limit. Both limits belong to the range", "type": "number"},
+                            "max": {"type": "number"},
+                            "hides": {"description": "Whether the pixels outside or inside the range are hidden", "type": "string", "enum": ["outside", "inside"]}
+                        }
+                    }
+                },
                 "scaleBar": {
                     "description": "The scale bar of an image. The shifts are in screen pixels from the corner",
                     "type": "object",
@@ -1220,6 +1234,9 @@
                 },
                 "scaleBar": {
                     "$ref": "#/definitions/file/properties/scaleBar"
+                },
+                "masks": {
+                    "$ref": "#/definitions/file/properties/masks"
                 },
                 "titleCustomText": {
                     "$ref": "#/definitions/file/properties/titleCustomText"
