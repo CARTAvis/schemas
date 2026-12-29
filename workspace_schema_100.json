@@ -568,6 +568,10 @@
                     "minimum": 2,
                     "maximum": 64
                 },
+                "clipRegionId": {
+                    "description": "The region that the histogram and the clip range are taken from. It is left out for the whole image.",
+                    "type": "integer"
+                },
                 "clipRule": {
                     "description": "The rule that chooses the scaling and the clip range. It is left out for a percentile and for a custom range.",
                     "type": "string",
