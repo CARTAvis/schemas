@@ -2712,8 +2712,7 @@
                         },
                         "width": {
                             "type": "number",
-                            "minimum": 0.001,
-                            "maximum": 30
+                            "minimum": 0.001
                         },
                         "hasCustomGap": {
                             "type": "boolean"
@@ -2761,8 +2760,7 @@
                         },
                         "width": {
                             "type": "number",
-                            "minimum": 0.001,
-                            "maximum": 30
+                            "minimum": 0.001
                         }
                     }
                 },
