@@ -1300,6 +1300,10 @@
                             "type": "integer",
                             "minimum": 0
                         },
+                        "pixelRangeUnit": {
+                            "description": "The unit of `pixelRange`, such as K. Its factor to the unit of the image can differ between channels. Left out for the unit of the image",
+                            "type": "string"
+                        },
                         "pixelRange": {
                             "type": "object",
                             "required": ["min", "max"],
@@ -1918,6 +1922,48 @@
                         "keywords": {
                             "description": "VizieR only: the keywords the table search was narrowed by",
                             "type": "string"
+                        }
+                    }
+                },
+                {
+                    "description": "A table that a script made. It has no file, so the workspace holds its rows",
+                    "required": ["type", "name", "columns"],
+                    "properties": {
+                        "type": {
+                            "const": "table"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "columns": {
+                            "description": "The columns in their order. All have the same number of values",
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "type": "object",
+                                "required": ["name", "type", "values"],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "enum": ["number", "integer", "string", "boolean"]
+                                    },
+                                    "unit": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "values": {
+                                        "description": "One value for each row. A missing value is null. An integer above 2^53 is a string of its digits, because many JSON readers round it",
+                                        "type": "array",
+                                        "items": {
+                                            "type": ["number", "string", "boolean", "null"]
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
