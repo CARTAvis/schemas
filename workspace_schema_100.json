@@ -630,7 +630,7 @@
                         "minimum": -1
                     }
                 },
-                "numColors": {
+                "numSteps": {
                     "description": "The number of steps of the colormap. It is left out for a smooth one.",
                     "type": "integer",
                     "minimum": 2,

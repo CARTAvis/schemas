@@ -80,6 +80,46 @@
         "colormap": {
             "type": "string"
         },
+        "customColormaps": {
+            "description": "The colormaps that the user made. Each one has its own name.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["name", "start", "end"],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "start": {
+                        "type": "string"
+                    },
+                    "middle": {
+                        "description": "The color halfway. It is left out for two colors.",
+                        "type": "string"
+                    },
+                    "end": {
+                        "type": "string"
+                    },
+                    "gamma": {
+                        "description": "The exponent of the numbers that change evenly between the colors. It is left out if it is 1.",
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 10
+                    },
+                    "numSteps": {
+                        "description": "The number of steps. It is left out for a smooth colormap.",
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 64
+                    },
+                    "favorite": {
+                        "description": "Whether the colormap menu shows it with the favorites",
+                        "type": "boolean"
+                    }
+                }
+            }
+        },
         "favoriteColormaps": {
             "description": "The colormaps that the colormap menus show first",
             "type": "array",
@@ -99,7 +139,7 @@
                             "inverted": {
                                 "type": "boolean"
                             },
-                            "numColors": {
+                            "numSteps": {
                                 "description": "The number of steps. It is left out for a smooth colormap.",
                                 "type": "integer",
                                 "minimum": 2,
@@ -110,6 +150,9 @@
                                 "type": "object",
                                 "required": ["start", "end"],
                                 "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
                                     "start": {
                                         "type": "string"
                                     },
