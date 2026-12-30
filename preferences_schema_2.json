@@ -471,6 +471,10 @@
         "latestRelease": {
             "type": "string"
         },
+        "seenVersion": {
+            "description": "The version of CARTA whose new functions the user has seen",
+            "type": "string"
+        },
         "compatibilityAipsBeamSupport": {
             "type": "boolean"
         }
