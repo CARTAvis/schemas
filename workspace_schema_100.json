@@ -69,7 +69,7 @@
                                 "minimum": 1
                             },
                             "method": {
-                                "description": "A source with the shape of the beam at the center of the region, or a statistic of the pixels of the region",
+                                "description": "A source with the shape of the beam in the region, or a statistic of the pixels of the region",
                                 "enum": ["point-source", "flux-density", "sum", "mean", "maximum"]
                             },
                             "coordinate": {
@@ -77,12 +77,16 @@
                                 "type": "string"
                             },
                             "fitRadius": {
-                                "description": "How far from the center the pixels are fitted, in FWHM of the beam",
+                                "description": "How far from the source the pixels are fitted, in FWHM of the beam",
                                 "type": "number",
                                 "minimum": 0.5,
                                 "maximum": 2
                             },
                             "backgroundFitted": {
+                                "type": "boolean"
+                            },
+                            "positionFitted": {
+                                "description": "Whether the position of the source is found from the images. If not, it is the center of the region. The default is true",
                                 "type": "boolean"
                             }
                         }
