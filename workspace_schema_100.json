@@ -791,6 +791,12 @@
                 },
                 "pointWidth": {
                     "type": "number"
+                },
+                "pointGap": {
+                    "description": "The space in the middle of a crosshair, in percent of its width",
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 90
                 }
             }
         },
