@@ -26,10 +26,6 @@
             "type": "string",
             "enum": ["auto", "black", "white", "transparent"]
         },
-        "vectorGraphicFormat": {
-            "type": "string",
-            "enum": ["svg", "pdf"]
-        },
         "numberDigits": {
             "description": "The significant digits of shown values. 0 is automatic",
             "type": "integer",
