@@ -84,7 +84,51 @@
             "description": "The colormaps that the colormap menus show first",
             "type": "array",
             "items": {
-                "type": "string"
+                "oneOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "description": "A colormap with its settings",
+                        "type": "object",
+                        "required": ["colormap"],
+                        "properties": {
+                            "colormap": {
+                                "type": "string"
+                            },
+                            "inverted": {
+                                "type": "boolean"
+                            },
+                            "numColors": {
+                                "description": "The number of steps. It is left out for a smooth colormap.",
+                                "type": "integer",
+                                "minimum": 2,
+                                "maximum": 64
+                            },
+                            "custom": {
+                                "description": "The colors of the custom colormap",
+                                "type": "object",
+                                "required": ["start", "end"],
+                                "properties": {
+                                    "start": {
+                                        "type": "string"
+                                    },
+                                    "middle": {
+                                        "type": "string"
+                                    },
+                                    "end": {
+                                        "type": "string"
+                                    },
+                                    "gamma": {
+                                        "type": "number",
+                                        "minimum": 0.1,
+                                        "maximum": 10
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
             },
             "uniqueItems": true
         },
@@ -408,6 +452,16 @@
         },
         "colormapHexStart": {
             "type": "string"
+        },
+        "colormapHexMiddle": {
+            "description": "The color halfway of a custom colormap, or an empty text for two colors",
+            "type": "string"
+        },
+        "colormapGamma": {
+            "description": "The exponent of the numbers that change evenly between the colors of a custom colormap",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10
         },
         "dynamicLayoutEnable": {
             "type": "boolean"

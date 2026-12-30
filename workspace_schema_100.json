@@ -565,6 +565,16 @@
                 "customColormapHexStart": {
                     "type": "string"
                 },
+                "customColormapHexMiddle": {
+                    "description": "The color halfway. It is left out for a custom colormap of two colors.",
+                    "type": "string"
+                },
+                "customColormapGamma": {
+                    "description": "The exponent of the numbers that change evenly between the colors. It is left out if it is 1.",
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 10
+                },
                 "bias": {
                     "type": "number"
                 },
