@@ -80,6 +80,14 @@
         "colormap": {
             "type": "string"
         },
+        "favoriteColormaps": {
+            "description": "The colormaps that the colormap menus show first",
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "uniqueItems": true
+        },
         "percentile": {
             "type": "number",
             "minimum": 0,
