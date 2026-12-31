@@ -109,6 +109,41 @@
                                 "description": "Whether the position of the source is found from the images. If not, it is the center of the region. The default is true",
                                 "type": "boolean"
                             },
+                            "periodSearch": {
+                                "description": "How periods are searched. The results are not saved",
+                                "type": "object",
+                                "properties": {
+                                    "method": {
+                                        "description": "The default is lomb-scargle",
+                                        "enum": ["lomb-scargle", "box", "phase-dispersion"]
+                                    },
+                                    "band": {
+                                        "description": "As in bandFits. The default is the first band",
+                                        "type": "string"
+                                    },
+                                    "shortestDays": {
+                                        "description": "The shortest period of the search. Left out for an automatic value",
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                    },
+                                    "longestDays": {
+                                        "description": "The longest period of the search. Left out for an automatic value",
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                    },
+                                    "terms": {
+                                        "description": "How many sines are fitted for each period: that of the period and its harmonics. The default is 1",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 6
+                                    },
+                                    "periodDays": {
+                                        "description": "The period that the user chose. Left out for the best one",
+                                        "type": "number",
+                                        "exclusiveMinimum": 0
+                                    }
+                                }
+                            },
                             "fit": {
                                 "description": "The model that is fitted to the curve. The results are not saved, because the fit runs again from these values. Left out without a model",
                                 "type": "object",
@@ -196,6 +231,19 @@
                     "description": "Light curve widgets: the place of the selected curve in the list, from 0",
                     "type": "integer",
                     "minimum": 0
+                },
+                "foldPeriodDays": {
+                    "description": "Light curve widgets: the period of the time format phase, in days",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "foldPeriodUnit": {
+                    "description": "Light curve widgets: the unit in which the period is written. The default is day",
+                    "enum": ["second", "minute", "hour", "day"]
+                },
+                "foldEpochMjdUtc": {
+                    "description": "Light curve widgets: when the phase is 0, as a modified Julian date in UTC. Left out for the first time",
+                    "type": "number"
                 },
                 "hiddenTimes": {
                     "description": "Light curve widgets: the times that are not drawn",
@@ -3450,8 +3498,14 @@
                             "type": "string"
                         },
                         "timeFormat": {
-                            "description": "How the times are written: as dates in UTC (auto) or in a time zone (date), MJD, JD, relative to a time, or by their places in the series from 0",
-                            "enum": ["auto", "date", "mjd", "jd", "relative", "index"]
+                            "description": "How the times are written: as dates in UTC (auto) or in a time zone (date), MJD, JD, relative to a time, by their places in the series from 0, or as phases. Only a workspace has the period of the phases",
+                            "enum": ["auto", "date", "mjd", "jd", "relative", "index", "phase"]
+                        },
+                        "phaseCycles": {
+                            "description": "How many cycles of a folded curve are drawn, one after the other. The default is 2",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 2
                         },
                         "timeZoneMode": {
                             "description": "The time zone of dates",

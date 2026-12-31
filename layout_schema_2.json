@@ -307,8 +307,14 @@
                     "type": "object",
                     "properties": {
                         "timeFormat": {
-                            "description": "How the times are written: as dates in UTC (auto) or in a time zone (date), MJD, JD, relative to a time, or by their places in the series from 0",
-                            "enum": ["auto", "date", "mjd", "jd", "relative", "index"]
+                            "description": "How the times are written: as dates in UTC (auto) or in a time zone (date), MJD, JD, relative to a time, by their places in the series from 0, or as phases. Only a workspace has the period of the phases",
+                            "enum": ["auto", "date", "mjd", "jd", "relative", "index", "phase"]
+                        },
+                        "phaseCycles": {
+                            "description": "How many cycles of a folded curve are drawn, one after the other. The default is 2",
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 2
                         },
                         "timeZoneMode": {
                             "description": "The time zone of dates",
