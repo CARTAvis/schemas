@@ -136,6 +136,31 @@
                         }
                     }
                 },
+                "calibrationPercent": {
+                    "description": "Light curve widgets: the error of the calibration of the images without an own one, in percent of the value",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "imageCalibrations": {
+                    "description": "Light curve widgets: the errors of the calibration of single images, in percent of the value",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["imageId", "percent"],
+                        "properties": {
+                            "imageId": {
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "percent": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                            }
+                        }
+                    }
+                },
                 "profileCategory": {
                     "description": "Spectral profiler widgets: what several profiles shown together differ in",
                     "enum": ["None", "Image", "Region", "Statistic", "Polarization"]
