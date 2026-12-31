@@ -342,6 +342,26 @@
                         "relativeTimeUnit": {
                             "enum": ["auto", "second", "minute", "hour", "day", "year"]
                         },
+                        "valueScale": {
+                            "description": "The scale of the vertical axis. The default is linear",
+                            "enum": ["linear", "logarithmic"]
+                        },
+                        "detectionLimit": {
+                            "description": "Values below this many times their error are not detected. The default is 3",
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 10
+                        },
+                        "belowLimitStyle": {
+                            "description": "How values that are not detected are drawn. A logarithmic axis always has arrows. The default is pale-points",
+                            "enum": ["pale-points", "arrows"]
+                        },
+                        "upperLimitLevel": {
+                            "description": "Where the arrows start, in times the error. The default is 3",
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 10
+                        },
                         "plotType": {
                             "$ref": "#/definitions/plot-type"
                         },
