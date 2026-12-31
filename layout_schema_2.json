@@ -346,6 +346,10 @@
                             "description": "The scale of the vertical axis. The default is linear",
                             "enum": ["linear", "logarithmic"]
                         },
+                        "timeAxisScale": {
+                            "description": "The scale of the horizontal axis. Logarithmic counts only for relative times. The default is linear",
+                            "enum": ["linear", "logarithmic"]
+                        },
                         "detectionLimit": {
                             "description": "Values below this many times their error are not detected. The default is 3",
                             "type": "number",

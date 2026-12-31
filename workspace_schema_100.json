@@ -158,7 +158,7 @@
                                                     "type": "string"
                                                 },
                                                 "referenceMjdUtc": {
-                                                    "description": "The time from which the parameters of a line and of a polynomial count, as a modified Julian date in UTC",
+                                                    "description": "The time from which the parameters count, such as those of a line, or at which the amplitude of a power law counts, as a modified Julian date in UTC",
                                                     "type": "number"
                                                 },
                                                 "parameters": {
@@ -3487,6 +3487,10 @@
                         },
                         "valueScale": {
                             "description": "The scale of the vertical axis. The default is linear",
+                            "enum": ["linear", "logarithmic"]
+                        },
+                        "timeAxisScale": {
+                            "description": "The scale of the horizontal axis. Logarithmic counts only for relative times. The default is linear",
                             "enum": ["linear", "logarithmic"]
                         },
                         "detectionLimit": {
