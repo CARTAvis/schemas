@@ -3297,8 +3297,30 @@
                             "type": "string"
                         },
                         "timeFormat": {
-                            "description": "How the times are written: as dates, MJD or JD in UTC, since the first time, or by their places in the series from 0",
+                            "description": "How the times are written: as dates, MJD, JD, relative to a time, or by their places in the series from 0",
                             "enum": ["date", "mjd", "jd", "relative", "index"]
+                        },
+                        "timeZoneMode": {
+                            "description": "The time zone of dates",
+                            "enum": ["utc", "local", "iana"]
+                        },
+                        "ianaTimeZone": {
+                            "description": "The time zone for the mode \"iana\", such as \"Asia/Taipei\"",
+                            "type": ["string", "null"]
+                        },
+                        "timeScale": {
+                            "description": "The scale of MJD, JD and relative times",
+                            "enum": ["UTC", "TAI", "TT", "TCG"]
+                        },
+                        "relativeTimeReference": {
+                            "description": "What relative times are relative to: the first time, one of the times, or any other time",
+                            "enum": ["first", "image", "custom"]
+                        },
+                        "relativeReferenceMjdUtc": {
+                            "type": ["number", "null"]
+                        },
+                        "relativeTimeUnit": {
+                            "enum": ["auto", "second", "minute", "hour", "day", "year"]
                         },
                         "plotType": {
                             "$ref": "#/definitions/layout-plot-type"
