@@ -597,8 +597,8 @@
                                 "minimum": 1
                             },
                             "method": {
-                                "description": "A source with the shape of the beam in the region, or a statistic of the pixels of the region",
-                                "enum": ["point-source", "flux-density", "sum", "mean", "maximum"]
+                                "description": "A source with the shape of the beam in the region, the sum in the region with a background, or a statistic of its pixels. Automatic is a point source if all images have a beam, and else an aperture",
+                                "enum": ["automatic", "point-source", "aperture", "mean", "maximum"]
                             },
                             "coordinate": {
                                 "description": "The Stokes, such as \"Qz\". \"z\" is the one that the active image shows",
@@ -622,7 +622,7 @@
                                 }
                             },
                             "nearbyRegionIds": {
-                                "description": "What is near a point source, by the IDs the regions were saved with. A point is another source, and the pixels of the others are left out",
+                                "description": "What is near a point source, by the IDs the regions were saved with. A point is another source, and the pixels of the others are left out. An aperture leaves the others out of its background",
                                 "type": "array",
                                 "maxItems": 50,
                                 "items": {
@@ -636,6 +636,35 @@
                             "positionFitted": {
                                 "description": "Whether the position of the source is found from the images. If not, it is the center of the region. The default is true",
                                 "type": "boolean"
+                            },
+                            "background": {
+                                "description": "Where the background of an aperture comes from. The default is a ring if an image has no beam, and none if all have one",
+                                "enum": ["ring", "region", "none"]
+                            },
+                            "backgroundRegionId": {
+                                "description": "The ID the region of the background was saved with",
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "backgroundRing": {
+                                "description": "Where the ring around an aperture begins and ends, in sizes of the region. The default is 1.5 to 2.5, or more for the area of 20 beams",
+                                "type": "array",
+                                "minItems": 2,
+                                "maxItems": 2,
+                                "items": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 20
+                                }
+                            },
+                            "backgroundStatistic": {
+                                "description": "The median is without the pixels that are far from it. It is the default",
+                                "enum": ["median", "mean"]
+                            },
+                            "gain": {
+                                "description": "Electrons for one unit of the image",
+                                "type": "number",
+                                "exclusiveMinimum": 0
                             }
                         }
                     }
