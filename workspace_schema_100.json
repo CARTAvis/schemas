@@ -3611,6 +3611,38 @@
                 }
             }
         },
+        "layout-photometry": {
+            "type": "object",
+            "description": "Photometry widgets. What is measured is in photometry",
+            "required": ["type", "id"],
+            "properties": {
+                "type": {
+                    "const": "component"
+                },
+                "id": {
+                    "const": "photometry"
+                },
+                "widgetSettings": {
+                    "type": "object",
+                    "properties": {
+                        "widgetId": {
+                            "description": "The widget's own ID, which stays the same in every session that restores the workspace",
+                            "type": "string"
+                        },
+                        "view": {
+                            "description": "What the table shows: all sources in the current image, or all images of the chosen source. The default is sources",
+                            "enum": ["sources", "images"]
+                        }
+                    }
+                },
+                "width": {
+                    "$ref": "#/definitions/layout-percentage-value"
+                },
+                "height": {
+                    "$ref": "#/definitions/layout-percentage-value"
+                }
+            }
+        },
         "layout-stats": {
             "type": "object",
             "description": "Statistics widgets",
@@ -3788,6 +3820,9 @@
                 },
                 {
                     "$ref": "#/definitions/layout-light-curve"
+                },
+                {
+                    "$ref": "#/definitions/layout-photometry"
                 },
                 {
                     "$ref": "#/definitions/layout-pv-generator"
