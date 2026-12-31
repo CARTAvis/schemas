@@ -108,6 +108,86 @@
                             "positionFitted": {
                                 "description": "Whether the position of the source is found from the images. If not, it is the center of the region. The default is true",
                                 "type": "boolean"
+                            },
+                            "fit": {
+                                "description": "The model that is fitted to the curve. The results are not saved, because the fit runs again from these values. Left out without a model",
+                                "type": "object",
+                                "required": ["model"],
+                                "properties": {
+                                    "model": {
+                                        "enum": ["constant", "line", "polynomial", "gaussian", "flare", "exponential", "power-law", "broken-power-law", "sine", "bazin", "villar", "transit"]
+                                    },
+                                    "bands": {
+                                        "description": "Whether each band has a fit of its own, or all bands have the same shape. The default is alone",
+                                        "enum": ["alone", "together"]
+                                    },
+                                    "degree": {
+                                        "description": "Of a polynomial. The default is 2",
+                                        "type": "integer",
+                                        "minimum": 2,
+                                        "maximum": 6
+                                    },
+                                    "terms": {
+                                        "description": "How many sines a sine model has: that of the period and its harmonics. The default is 1",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 6
+                                    },
+                                    "startMjdUtc": {
+                                        "description": "The time from which a power law counts, as a modified Julian date in UTC",
+                                        "type": "number"
+                                    },
+                                    "visible": {
+                                        "description": "Whether the model is drawn. The default is true",
+                                        "type": "boolean"
+                                    },
+                                    "unit": {
+                                        "description": "The unit of the values of the curve, without a prefix, such as Jy. The parameters do not count for values in another unit",
+                                        "type": "string"
+                                    },
+                                    "bandFits": {
+                                        "description": "The values that the fit of each band starts from",
+                                        "type": "array",
+                                        "maxItems": 24,
+                                        "items": {
+                                            "type": "object",
+                                            "required": ["band", "referenceMjdUtc", "parameters"],
+                                            "properties": {
+                                                "band": {
+                                                    "description": "As in hiddenBands, or \"all\" for a curve without bands",
+                                                    "type": "string"
+                                                },
+                                                "referenceMjdUtc": {
+                                                    "description": "The time from which the parameters of a line and of a polynomial count, as a modified Julian date in UTC",
+                                                    "type": "number"
+                                                },
+                                                "parameters": {
+                                                    "description": "Times are modified Julian dates in UTC, and durations are in days",
+                                                    "type": "array",
+                                                    "maxItems": 64,
+                                                    "items": {
+                                                        "type": "object",
+                                                        "required": ["name", "value"],
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 40
+                                                            },
+                                                            "value": {
+                                                                "type": "number"
+                                                            },
+                                                            "fixed": {
+                                                                "description": "Whether the fit keeps the value. The default is false",
+                                                                "type": "boolean"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -177,6 +257,10 @@
                             "type": "string"
                         }
                     }
+                },
+                "residualsVisible": {
+                    "description": "Light curve widgets: whether the differences from the fitted models are drawn below the plot. The default is true",
+                    "type": "boolean"
                 },
                 "bandMode": {
                     "description": "Light curve widgets: what divides a curve into bands: the frequency or the filter, nothing, or a keyword of the header. The default is automatic",
