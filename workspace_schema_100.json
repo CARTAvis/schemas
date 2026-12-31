@@ -93,6 +93,15 @@
                                     "maximum": 20
                                 }
                             },
+                            "nearbyRegionIds": {
+                                "description": "What is near a point source, by the IDs the regions were saved with. A point is another source, and the pixels of the others are left out",
+                                "type": "array",
+                                "maxItems": 50,
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            },
                             "backgroundFitted": {
                                 "type": "boolean"
                             },
