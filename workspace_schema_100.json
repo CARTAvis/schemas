@@ -55,59 +55,18 @@
                     "type": "string"
                 },
                 "curves": {
-                    "description": "Light curve widgets: what each curve measures, in the order of the list. The regions are those of the active image",
+                    "description": "Light curve widgets: the curves, in the order of the list",
                     "type": "array",
                     "minItems": 1,
                     "maxItems": 10,
                     "items": {
                         "type": "object",
-                        "required": ["method"],
+                        "required": ["sourceId"],
                         "properties": {
-                            "regionId": {
-                                "description": "The ID the region was saved with. Left out for the active region",
+                            "sourceId": {
+                                "description": "The id of the source in photometry",
                                 "type": "integer",
                                 "minimum": 1
-                            },
-                            "method": {
-                                "description": "A source with the shape of the beam in the region, or a statistic of the pixels of the region",
-                                "enum": ["point-source", "flux-density", "sum", "mean", "maximum"]
-                            },
-                            "coordinate": {
-                                "description": "The Stokes, such as \"Qz\". \"z\" is the one that the active image shows",
-                                "type": "string"
-                            },
-                            "fitRadius": {
-                                "description": "How far from the source the pixels are fitted, in FWHM of the beam",
-                                "type": "number",
-                                "minimum": 0.5,
-                                "maximum": 2
-                            },
-                            "noiseRing": {
-                                "description": "Where the ring in which the noise is measured begins and ends, in FWHM of the beam. The default is 2 to 5",
-                                "type": "array",
-                                "minItems": 2,
-                                "maxItems": 2,
-                                "items": {
-                                    "type": "number",
-                                    "minimum": 0.5,
-                                    "maximum": 20
-                                }
-                            },
-                            "nearbyRegionIds": {
-                                "description": "What is near a point source, by the IDs the regions were saved with. A point is another source, and the pixels of the others are left out",
-                                "type": "array",
-                                "maxItems": 50,
-                                "items": {
-                                    "type": "integer",
-                                    "minimum": 1
-                                }
-                            },
-                            "backgroundFitted": {
-                                "type": "boolean"
-                            },
-                            "positionFitted": {
-                                "description": "Whether the position of the source is found from the images. If not, it is the center of the region. The default is true",
-                                "type": "boolean"
                             },
                             "periodSearch": {
                                 "description": "How periods are searched. The results are not saved",
@@ -227,11 +186,6 @@
                         }
                     }
                 },
-                "selectedCurve": {
-                    "description": "Light curve widgets: the place of the selected curve in the list, from 0",
-                    "type": "integer",
-                    "minimum": 0
-                },
                 "foldPeriodDays": {
                     "description": "Light curve widgets: the period of the time format phase, in days",
                     "type": "number",
@@ -244,50 +198,6 @@
                 "foldEpochMjdUtc": {
                     "description": "Light curve widgets: when the phase is 0, as a modified Julian date in UTC. Left out for the first time",
                     "type": "number"
-                },
-                "hiddenTimes": {
-                    "description": "Light curve widgets: the times that are not drawn",
-                    "type": "array",
-                    "items": {
-                        "type": "object",
-                        "required": ["imageId", "timeIndex"],
-                        "properties": {
-                            "imageId": {
-                                "type": "integer",
-                                "minimum": 0
-                            },
-                            "timeIndex": {
-                                "description": "The place on the time axis of the image, from 0. 0 for an image without one",
-                                "type": "integer",
-                                "minimum": 0
-                            }
-                        }
-                    }
-                },
-                "calibrationPercent": {
-                    "description": "Light curve widgets: the error of the calibration of the images without an own one, in percent of the value",
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": 100
-                },
-                "imageCalibrations": {
-                    "description": "Light curve widgets: the errors of the calibration of single images, in percent of the value",
-                    "type": "array",
-                    "items": {
-                        "type": "object",
-                        "required": ["imageId", "percent"],
-                        "properties": {
-                            "imageId": {
-                                "type": "integer",
-                                "minimum": 0
-                            },
-                            "percent": {
-                                "type": "number",
-                                "minimum": 0,
-                                "maximum": 100
-                            }
-                        }
-                    }
                 },
                 "valueLimits": {
                     "description": "Light curve widgets: the limits of the vertical axis that the user typed. A limit that is left out fits the values. They do not count for values in another unit",
@@ -656,6 +566,125 @@
                                 "plane": {
                                     "$ref": "#/definitions/generation-plane"
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "photometry": {
+            "description": "The sources that the program measures. Several widgets can show them",
+            "type": "object",
+            "required": ["sources"],
+            "properties": {
+                "sources": {
+                    "description": "How each source is measured, in the order of the list. The regions are those of the active image",
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "items": {
+                        "type": "object",
+                        "required": ["id", "method"],
+                        "properties": {
+                            "id": {
+                                "description": "Another number for each source",
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "regionId": {
+                                "description": "The ID the region was saved with. Left out for the active region",
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "method": {
+                                "description": "A source with the shape of the beam in the region, or a statistic of the pixels of the region",
+                                "enum": ["point-source", "flux-density", "sum", "mean", "maximum"]
+                            },
+                            "coordinate": {
+                                "description": "The Stokes, such as \"Qz\". \"z\" is the one that the active image shows",
+                                "type": "string"
+                            },
+                            "fitRadius": {
+                                "description": "How far from the source the pixels are fitted, in FWHM of the beam",
+                                "type": "number",
+                                "minimum": 0.5,
+                                "maximum": 2
+                            },
+                            "noiseRing": {
+                                "description": "Where the ring in which the noise is measured begins and ends, in FWHM of the beam. The default is 2 to 5",
+                                "type": "array",
+                                "minItems": 2,
+                                "maxItems": 2,
+                                "items": {
+                                    "type": "number",
+                                    "minimum": 0.5,
+                                    "maximum": 20
+                                }
+                            },
+                            "nearbyRegionIds": {
+                                "description": "What is near a point source, by the IDs the regions were saved with. A point is another source, and the pixels of the others are left out",
+                                "type": "array",
+                                "maxItems": 50,
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            },
+                            "backgroundFitted": {
+                                "type": "boolean"
+                            },
+                            "positionFitted": {
+                                "description": "Whether the position of the source is found from the images. If not, it is the center of the region. The default is true",
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                },
+                "selectedSource": {
+                    "description": "The id of the selected source. The default is the first one",
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "unusedTimes": {
+                    "description": "The times that no widget uses",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["imageId", "timeIndex"],
+                        "properties": {
+                            "imageId": {
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "timeIndex": {
+                                "description": "The place on the time axis of the image, from 0. 0 for an image without one",
+                                "type": "integer",
+                                "minimum": 0
+                            }
+                        }
+                    }
+                },
+                "calibrationPercent": {
+                    "description": "The error of the calibration of the images without an own one, in percent of the value",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "imageCalibrations": {
+                    "description": "The errors of the calibration of single images, in percent of the value",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["imageId", "percent"],
+                        "properties": {
+                            "imageId": {
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "percent": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
                             }
                         }
                     }
@@ -4198,6 +4227,9 @@
                     }
                 }
             }
+        },
+        "photometry": {
+            "$ref": "#/definitions/photometry"
         },
         "imageFitting": {
             "description": "The settings of the Image Fitting dialog. The initial values are in the pixels and the units of the image it fits",
