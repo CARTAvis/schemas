@@ -563,6 +563,14 @@
                                 "previewRegionId": {"description": "The region that bounds the preview, by the ID that the workspace saved it with. -1 is the whole image", "type": "integer"},
                                 "xyRebin": {"type": "integer", "minimum": 1},
                                 "zRebin": {"type": "integer", "minimum": 1},
+                                "masks": {
+                                    "description": "The masks that the image had when the preview was made. Left out if they are those of the image",
+                                    "$ref": "#/definitions/file/properties/masks"
+                                },
+                                "axisPositions": {
+                                    "description": "The places on the slider axes that the image had when the preview was made. Left out if they are those of the image",
+                                    "$ref": "#/definitions/file/properties/axisPositions"
+                                },
                                 "plane": {
                                     "$ref": "#/definitions/generation-plane"
                                 }
@@ -886,18 +894,21 @@
                 },
                 "scaleMin": {
                     "type": "array",
+                    "minItems": 1,
                     "items": {
                         "type": "number"
                     }
                 },
                 "scaleMax": {
                     "type": "array",
+                    "minItems": 1,
                     "items": {
                         "type": "number"
                     }
                 },
                 "selectedPercentile": {
                     "type": "array",
+                    "minItems": 1,
                     "items": {
                         "type": "number",
                         "maximum": 100,
@@ -1232,8 +1243,10 @@
                     "type": "number"
                 },
                 "type": {
+                    "description": "The kind of region, as a CARTA.RegionType value",
                     "type": "integer",
-                    "minimum": 0
+                    "minimum": 0,
+                    "maximum": 17
                 },
                 "name": {
                     "type": "string"
@@ -1461,6 +1474,37 @@
                 "imageListIndex": {
                     "description": "The place of the image in the image list. The places count the images that the workspace does not save, so only their order matters",
                     "type": "integer"
+                },
+                "contents": {
+                    "description": "What the image had when the workspace was saved. Another image can have the same name since then, so a restore compares it. A field is left out if it is not known, such as the date of an expression",
+                    "type": "object",
+                    "properties": {
+                        "width": {"type": "integer", "minimum": 1},
+                        "height": {"type": "integer", "minimum": 1},
+                        "depth": {"description": "The number of channels", "type": "integer", "minimum": 1},
+                        "stokes": {"description": "The number of polarizations in the file", "type": "integer", "minimum": 1},
+                        "unit": {"description": "The unit of the pixels, as the file has it", "type": "string"},
+                        "fileSize": {"description": "In bytes", "type": "integer", "minimum": 0},
+                        "date": {"description": "When the file was last changed, in seconds since 1970-01-01 UTC", "type": "integer"},
+                        "skyPositions": {
+                            "description": "The sky at the centers of the first pixel, the last pixel, and the last pixel of the first row, as longitude and latitude in ICRS degrees. An entry is null for a pixel outside the sky. Left out for an image without sky coordinates",
+                            "type": "array",
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "items": {"type": ["array", "null"], "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+                        },
+                        "spectralRange": {
+                            "description": "The spectral coordinates of the first and the last channel, in the type and the unit of the file",
+                            "type": "object",
+                            "required": ["first", "last", "unit"],
+                            "properties": {
+                                "first": {"type": "number"},
+                                "last": {"type": "number"},
+                                "type": {"description": "The type of the spectral axis, such as FREQ or VRAD", "type": "string"},
+                                "unit": {"type": "string"}
+                            }
+                        }
+                    }
                 },
                 "aipsBeamSupport": {
                     "description": "Whether the backend opened the image with AIPS beam support. A restore opens the image with it",

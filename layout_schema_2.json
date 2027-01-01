@@ -53,7 +53,7 @@
                 },
                 "id": {
                     "type": "string",
-                    "enum": ["floating-settings", "layer-list", "log", "animator", "region-list", "image-view", "stats", "spectral-line-query", "cursor-info", "catalog-overlay", "catalog-plot", "photometry"]
+                    "enum": ["floating-settings", "layer-list", "log", "animator", "region-list", "image-view", "stats", "spectral-line-query", "cursor-info", "catalog-overlay", "catalog-plot", "photometry", "pv-generator", "channel-map-control", "placeholder"]
                 },
                 "width": {
                     "$ref": "#/definitions/percentage-value"
