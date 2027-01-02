@@ -1563,7 +1563,12 @@
                                 "$ref": "#/definitions/region"
                             }
                         },
-                        "selectedRegions": {"description": "The regions that were selected together, by their saved IDs", "type": "array", "items": {"type": "integer"}}
+                        "selectedRegions": {"description": "The regions that were selected together, by their saved IDs", "type": "array", "items": {"type": "integer"}},
+                        "regionOrder": {
+                            "description": "The order of the list that matched images share, by the saved IDs of the regions of all of them. Only the reference image has it, and only if the list has regions of more than one image",
+                            "type": "array",
+                            "items": {"type": "integer", "minimum": 1}
+                        }
                     }
                 },
                 "animationChannelRange": {"description": "The channels that the animator plays, as channel indices", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}
